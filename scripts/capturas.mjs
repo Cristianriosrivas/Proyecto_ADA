@@ -28,7 +28,7 @@ await pagina.setViewport({ width: 1440, height: 860 });
 const errores = [];
 pagina.on('pageerror', (e) => errores.push(`pageerror: ${e.message}`));
 // Sin internet las teselas del mapa real fallan y la app cae a las calles guardadas: eso no es un error
-const tolerado = (url) => url.endsWith('logo-univalle.png') || url.startsWith('https://tile.openstreetmap.org/');
+const tolerado = (url) => url.startsWith('https://tile.openstreetmap.org/');
 pagina.on('console', (m) => {
   if (m.type() === 'error' && !tolerado(m.location().url ?? '')) errores.push(`console: ${m.text()}`);
 });

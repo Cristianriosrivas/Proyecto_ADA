@@ -169,6 +169,7 @@ ul, ol { margin: 0 0 7pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
 code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 8.8pt; }
 .portada { height: 232mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
 .portada .u { font-size: 13pt; font-weight: 700; color: #8e0e15; }
+.portada .cabeza { display: flex; align-items: center; gap: 14pt; } .portada .logo { height: 30mm; width: auto; }
 .portada .t { font-size: 30pt; font-weight: 700; line-height: 1.08; color: #123440; margin: 8pt 0; }
 .portada .s { font-size: 13pt; color: #3b5159; }
 .portada table { border-collapse: collapse; font-size: 10pt; } .portada td { padding: 2pt 14pt 2pt 0; vertical-align: top; }
@@ -248,11 +249,15 @@ async function principal(): Promise<void> {
   let cuerpo = md.render(texto);
   cuerpo = cuerpo.replace(/@@MATE(\d+)@@/g, (_, i: string) => formulas[Number(i)]);
 
-  const integrantes = config.integrantes.map((p) => `<tr><td>${p.nombre} ${p.apellidos}</td><td>${p.codigo}</td></tr>`).join('');
+  // Los datos que el equipo aún no llenó (vacíos o marcadores como [CÓDIGO]) no se imprimen
+  const lleno = (s: string) => s.trim() !== '' && !s.trim().startsWith('[');
+  const conCodigos = config.integrantes.some((p) => lleno(p.codigo));
+  const integrantes = config.integrantes.map((p) => `<tr><td>${p.nombre} ${p.apellidos}</td>${conCodigos ? `<td>${lleno(p.codigo) ? p.codigo : ''}</td>` : ''}</tr>`).join('');
   const titulo = modo === 'final' ? 'Informe técnico' : 'Documento técnico de la Fase 1';
-  const portada = `<section class="portada"><div><div class="u">${config.universidad}</div><div class="s">${config.curso} (${config.codigoCurso}) · ${config.periodo}</div></div>
+  const logo = `data:image/png;base64,${readFileSync('src/ui/recursos/logo-univalle.png').toString('base64')}`;
+  const portada = `<section class="portada"><div class="cabeza"><img class="logo" src="${logo}" alt="Universidad del Valle"><div><div class="u">${config.universidad}</div><div class="s">${config.curso} (${config.codigoCurso}) · ${config.periodo}</div></div></div>
     <div><div class="t">${config.proyecto}</div><div class="s">${titulo}</div></div>
-    <div><table><tr><td><b>Docente</b></td><td>${config.docente}</td></tr><tr><td><b>Fecha</b></td><td>${config.fechaEntrega}</td></tr></table><br><table><tr><td><b>Integrantes</b></td><td><b>Código</b></td></tr>${integrantes}</table></div></section>`;
+    <div><table><tr><td><b>Docente</b></td><td>${config.docente}</td></tr>${lleno(config.fechaEntrega) ? `<tr><td><b>Fecha</b></td><td>${config.fechaEntrega}</td></tr>` : ''}</table><br><table><tr><td><b>Integrantes</b></td>${conCodigos ? '<td><b>Código</b></td>' : ''}</tr>${integrantes}</table></div></section>`;
 
   const indice = (paginas: Map<string, number>) => `<section class="toc"><h1>Índice</h1><ul>${titulos.map((t) => `<li class="n${t.nivel}"><a href="#${t.id}">${t.texto}</a><span class="puntos"></span><span>${paginas.get(t.id) ?? ''}</span></li>`).join('')}</ul></section>`;
 

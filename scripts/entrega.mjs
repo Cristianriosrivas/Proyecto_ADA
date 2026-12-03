@@ -3,9 +3,10 @@ import { createWriteStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { ZipArchive } from 'archiver';
 
 const config = JSON.parse(readFileSync('proyecto.config.json', 'utf8'));
+// Primer apellido de cada integrante, sin tildes para que el nombre del archivo sea seguro
 const apellidos = config.integrantes
-  .map((p) => p.apellidos.split(' ')[0])
-  .filter((a) => !a.startsWith('['))
+  .map((p) => p.apellidos.split(' ')[0].normalize('NFD').replace(/[̀-ͯ]/g, ''))
+  .filter((a) => a && !a.startsWith('['))
   .join('_');
 const nombre = `Entrega_GestorRutas_ADA_2026-2_${apellidos || 'APELLIDOS'}.zip`;
 

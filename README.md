@@ -69,8 +69,8 @@ Abre la dirección que aparece en la terminal, normalmente `http://localhost:517
 
 ## Antes de entregar
 
-1. Completa los datos en `proyecto.config.json`.
-2. Pon el logo en `public/logo-univalle.png`.
+1. Completa los datos en `proyecto.config.json` (los códigos y la fecha de entrega).
+2. El logo está en `src/ui/recursos/logo-univalle.png`. Si lo cambias, usa el mismo nombre.
 3. Ejecuta, en este orden:
 
 ```powershell

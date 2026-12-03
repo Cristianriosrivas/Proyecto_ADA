@@ -24,7 +24,7 @@ La especificación completa está en `..\PROMPT_PROYECTO.md` y el documento del 
 - Se construye **fase por fase**, en el orden de `PROGRESO.md`. Al cerrar cada fase: `typecheck` sin errores, `lint` sin warnings, tests en verde, commit de git en español (`feat(core): min-heap indexado con decrease-key`) y `PROGRESO.md` actualizado.
 - **No simplificar nada en silencio.** Si algo no se puede hacer, se dice y se propone la alternativa.
 - **Nunca inventar números experimentales.** Toda cifra del informe sale de `bench/resultados/`, ejecutado en esta máquina.
-- Los datos del equipo viven en `proyecto.config.json`, con marcadores `[NOMBRE]` y `[CÓDIGO]`. El informe y la app los leen de ahí.
+- Los datos del equipo viven en `proyecto.config.json`. El informe y la app los leen de ahí, y no muestran los campos vacíos ni los marcadores como `[CÓDIGO]`.
 - Entorno: Windows, PowerShell y terminal de VS Code. Los scripts de `package.json` deben funcionar en Windows: Node, `.mjs`, `rimraf`, `cross-env`. Nada de `rm -rf`, `cp` ni `&&` propios de Unix.
 - El informe no lleva código fuente, solo pseudocódigo estilo CLRS.
 

@@ -5,9 +5,12 @@ import { useTienda } from '../estado/tienda';
 import config from '../../../proyecto.config.json';
 import { cargarPreset } from '@redes/presets';
 import { Compass, Presentation } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
+// Va importado para que quede dentro de GestorRutas.html y de la versión web
+import LOGO from '../recursos/logo-univalle.png';
 
-const LOGO = './logo-univalle.png';
+/** Un dato del equipo cuenta solo si ya está lleno (no vacío ni un marcador como [CÓDIGO]). */
+const lleno = (s: string) => s.trim() !== '' && !s.trim().startsWith('[');
 
 /** Red de Buenaventura resolviéndose sola: es lo primero que debe verse del proyecto. */
 function RedViva() {
@@ -47,12 +50,11 @@ function RedViva() {
 export function Inicio() {
   const irA = useTienda((e) => e.irA);
   const abrirSustentacion = useTienda((e) => e.abrirSustentacion);
-  const [logo, setLogo] = useState(true);
   return (
     <div className="hero">
       <div className="col-hero" style={{ display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'center', minWidth: 0 }}>
         <div className="fila" style={{ gap: 12 }}>
-          <div className="logo-espacio">{logo ? <img src={LOGO} alt="Logo de la Universidad del Valle" onError={() => setLogo(false)} /> : <span>public/ logo-univalle.png</span>}</div>
+          <div className="logo-espacio"><img src={LOGO} alt="Logo de la Universidad del Valle, Sede Pacífico" /></div>
           <div style={{ fontSize: 12.5, color: 'var(--texto-2)' }}>
             {config.universidad}
             <br />
@@ -73,7 +75,10 @@ export function Inicio() {
           <p style={{ fontSize: 11.5, color: 'var(--texto-3)', marginBottom: 4 }}>Integrantes</p>
           <ul style={{ margin: 0, padding: 0, listStyle: 'none', fontSize: 13 }}>
             {config.integrantes.map((p, i) => (
-              <li key={i}>{p.nombre} {p.apellidos} · <span className="mono">{p.codigo}</span></li>
+              <li key={i}>
+                {p.nombre} {p.apellidos}
+                {lleno(p.codigo) && <> · <span className="mono">{p.codigo}</span></>}
+              </li>
             ))}
           </ul>
         </div>

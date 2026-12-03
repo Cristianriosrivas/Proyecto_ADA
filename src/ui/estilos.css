@@ -909,21 +909,18 @@ html[data-tema='oscuro'] .mapa .teselas img {
 .hero h1 span {
   color: var(--acento);
 }
+/* El logo oficial es rojo sobre blanco: va en su propia tarjeta blanca en los dos temas */
 .logo-espacio {
-  width: 84px;
-  height: 84px;
-  border: 1px dashed var(--linea);
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  font-size: 10px;
-  color: var(--texto-3);
-  text-align: center;
-  overflow: hidden;
+  flex: none;
+  padding: 6px 8px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--linea);
 }
 .logo-espacio img {
-  max-width: 100%;
-  max-height: 100%;
+  display: block;
+  height: 80px;
+  width: auto;
 }
 
 /* ---------- Adaptable ---------- */

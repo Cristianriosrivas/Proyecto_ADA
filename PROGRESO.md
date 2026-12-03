@@ -2,7 +2,9 @@
 
 **Estado actual (2026-11-07):** las 12 fases están cerradas. `npm run check` queda en verde: 154 pruebas y 99,9 % de cobertura de líneas en `src/core`. Ya están generados el informe (54 páginas), el documento de la Fase 1 (13 páginas) y el .zip de entrega.
 
-**Pendiente del estudiante:** completar `proyecto.config.json` y poner el logo en `public/logo-univalle.png`. Después hay que regenerar en este orden: `npm run build`, `npm run capturas`, `npm run informe`, `npm run informe:fase1` y `npm run entrega`.
+**2026-12-03:** ya están los cuatro integrantes en `proyecto.config.json` y el logo de la Universidad del Valle, Sede Pacífico, en `src/ui/recursos/logo-univalle.png`. El logo se tomó de la propuesta del docente. Va importado, así que queda dentro de `GestorRutas.html`, de la web y de la portada del informe.
+
+**Pendiente del estudiante:** los códigos de los integrantes y la fecha de entrega en `proyecto.config.json`. Mientras estén vacíos, la app y el informe no los muestran. Después hay que regenerar en este orden: `npm run build`, `npm run capturas`, `npm run informe`, `npm run informe:fase1` y `npm run entrega`.
 
 ## Plan de fases
 

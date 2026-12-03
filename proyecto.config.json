@@ -8,7 +8,9 @@
   "fechaEntrega": "[FECHA DE ENTREGA]",
   "urlPublica": "https://gestor-rutas-ada.cristian-david-rios.workers.dev",
   "integrantes": [
-    { "nombre": "[NOMBRE 1]", "apellidos": "[APELLIDOS 1]", "codigo": "[CÓDIGO 1]" },
-    { "nombre": "[NOMBRE 2]", "apellidos": "[APELLIDOS 2]", "codigo": "[CÓDIGO 2]" }
+    { "nombre": "Jhoyner Duvan", "apellidos": "Dajome Mosquera", "codigo": "" },
+    { "nombre": "Cristian David", "apellidos": "Ríos Rivas", "codigo": "" },
+    { "nombre": "Dilan Stiven", "apellidos": "Rivas Hinestroza", "codigo": "" },
+    { "nombre": "Paola Andrea", "apellidos": "Ruiz Hinestroza", "codigo": "" }
   ]
 }
